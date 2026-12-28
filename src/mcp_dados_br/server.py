@@ -6,6 +6,7 @@ from typing import Any
 
 from mcp.server import MCPServer
 
+from mcp_dados_br._versao import __version__
 from mcp_dados_br.auth import ExigirBearer
 from mcp_dados_br.tools import bcb, camara, ibge, inmet, senado
 
@@ -26,7 +27,7 @@ Prefira sempre as ferramentas específicas antes da genérica ibge_sidra.
 
 
 def create_server() -> MCPServer:
-    mcp = MCPServer("mcp-dados-br", instructions=_INSTRUCTIONS)
+    mcp = MCPServer("mcp-dados-br", instructions=_INSTRUCTIONS, version=__version__)
     tools: list[Callable[..., Awaitable[Any]]] = [
         ibge.ibge_populacao,
         ibge.ibge_pib,

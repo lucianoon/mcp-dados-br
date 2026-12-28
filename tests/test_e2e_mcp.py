@@ -8,6 +8,7 @@ upstream são simuladas com respx.
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from importlib.metadata import version
 
 import httpx
 import pytest
@@ -44,6 +45,12 @@ def _texto(resultado: object) -> str:
     bloco = conteudo[0]
     assert isinstance(bloco, TextContent)
     return bloco.text
+
+
+async def test_informa_a_versao_do_pacote_ao_cliente(modo: str) -> None:
+    async with _conectar(modo) as cliente:
+        assert cliente.server_info.name == "mcp-dados-br"
+        assert cliente.server_info.version == version("mcp-dados-br")
 
 
 async def test_lista_as_19_tools_com_output_schema_nas_estruturadas(modo: str) -> None:
