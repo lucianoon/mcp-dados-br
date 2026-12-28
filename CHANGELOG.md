@@ -23,6 +23,8 @@ e versionamento semântico.
 
 ### Corrigido
 
+- O servidor informa a versão do pacote em `serverInfo.version`; antes o campo
+  chegava vazio ao cliente MCP
 - `bcb_focus`: janela de consulta do Boletim Focus de 7 para 30 dias e filtro
   OData `baseCalculo eq 0` na Selic. A janela curta (e o `$top` preenchido só
   com `baseCalculo` 1) devolvia "nenhuma expectativa recente" mesmo com boletim
